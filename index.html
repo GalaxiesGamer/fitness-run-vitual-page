@@ -3154,6 +3154,78 @@
                 </select>
                 <span class="reg-err" id="reg-tshirt-err"></span>
               </div>
+              <div class="reg-field full">
+                <label for="reg-address1">Address Line 1 (House No., Street, Area) *</label>
+                <input type="text" id="reg-address1" name="addressLine1" autocomplete="address-line1" maxlength="100" />
+                <span class="reg-err" id="reg-address1-err"></span>
+              </div>
+              <div class="reg-field full">
+                <label for="reg-address2">Address Line 2 (Landmark – Optional)</label>
+                <input type="text" id="reg-address2" name="addressLine2" autocomplete="address-line2" maxlength="100" />
+                <span class="reg-err" id="reg-address2-err"></span>
+              </div>
+              <div class="reg-field">
+                <label for="reg-city">City *</label>
+                <input type="text" id="reg-city" name="city" autocomplete="address-level2" maxlength="60" />
+                <span class="reg-err" id="reg-city-err"></span>
+              </div>
+              <div class="reg-field">
+                <label for="reg-state">State *</label>
+                <select id="reg-state" name="state" autocomplete="address-level1">
+                  <option value="">Select state</option>
+                  <optgroup label="States">
+                    <option>Andhra Pradesh</option>
+                    <option>Arunachal Pradesh</option>
+                    <option>Assam</option>
+                    <option>Bihar</option>
+                    <option>Chhattisgarh</option>
+                    <option>Goa</option>
+                    <option>Gujarat</option>
+                    <option>Haryana</option>
+                    <option>Himachal Pradesh</option>
+                    <option>Jharkhand</option>
+                    <option>Karnataka</option>
+                    <option>Kerala</option>
+                    <option>Madhya Pradesh</option>
+                    <option>Maharashtra</option>
+                    <option>Manipur</option>
+                    <option>Meghalaya</option>
+                    <option>Mizoram</option>
+                    <option>Nagaland</option>
+                    <option>Odisha</option>
+                    <option>Punjab</option>
+                    <option>Rajasthan</option>
+                    <option>Sikkim</option>
+                    <option>Tamil Nadu</option>
+                    <option>Telangana</option>
+                    <option>Tripura</option>
+                    <option>Uttar Pradesh</option>
+                    <option>Uttarakhand</option>
+                    <option>West Bengal</option>
+                  </optgroup>
+                  <optgroup label="Union Territories">
+                    <option>Andaman and Nicobar Islands</option>
+                    <option>Chandigarh</option>
+                    <option>Dadra and Nagar Haveli and Daman and Diu</option>
+                    <option>Delhi</option>
+                    <option>Jammu and Kashmir</option>
+                    <option>Ladakh</option>
+                    <option>Lakshadweep</option>
+                    <option>Puducherry</option>
+                  </optgroup>
+                </select>
+                <span class="reg-err" id="reg-state-err"></span>
+              </div>
+              <div class="reg-field">
+                <label for="reg-pincode">PIN Code *</label>
+                <input type="text" id="reg-pincode" name="pinCode" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="6-digit PIN code" />
+                <span class="reg-err" id="reg-pincode-err"></span>
+              </div>
+              <div class="reg-field">
+                <label for="reg-country">Country *</label>
+                <input type="text" id="reg-country" name="country" autocomplete="country-name" maxlength="60" value="India" />
+                <span class="reg-err" id="reg-country-err"></span>
+              </div>
             </div>
             <button type="submit" class="btn btn-primary reg-submit" id="reg-continue">Continue to Payment</button>
           </form>
@@ -4247,7 +4319,7 @@
 
       const $ = (id) => document.getElementById(id);
       const form = $('reg-form'), payment = $('reg-payment'), alertBox = $('reg-alert'), button = $('reg-continue');
-      const fields = { fullName: 'reg-name', dob: 'reg-dob', gender: 'reg-gender', phone: 'reg-phone', email: 'reg-email', tshirtSize: 'reg-tshirt' };
+      const fields = { fullName: 'reg-name', dob: 'reg-dob', gender: 'reg-gender', phone: 'reg-phone', email: 'reg-email', tshirtSize: 'reg-tshirt', addressLine1: 'reg-address1', addressLine2: 'reg-address2', city: 'reg-city', state: 'reg-state', pinCode: 'reg-pincode', country: 'reg-country' };
       let registrationId = '';
 
       const today = new Date();
@@ -4260,7 +4332,13 @@
         gender: (v) => v ? '' : 'Please select your gender.',
         phone: (v) => /^[6-9]\d{9}$/.test(cleanPhone(v)) ? '' : 'Enter a valid 10-digit mobile number.',
         email: (v) => /^[a-z0-9._+-]+@gmail\.com$/i.test(v) ? '' : 'Enter a valid Gmail address (name@gmail.com).',
-        tshirtSize: (v) => v ? '' : 'Please select your T-shirt size.'
+        tshirtSize: (v) => v ? '' : 'Please select your T-shirt size.',
+        addressLine1: (v) => v.length >= 3 ? '' : 'Please enter your house no., street and area.',
+        addressLine2: () => '',
+        city: (v) => v.length >= 2 ? '' : 'Please enter your city.',
+        state: (v) => v ? '' : 'Please select your state.',
+        pinCode: (v) => /^[1-9]\d{5}$/.test(v) ? '' : 'Enter a valid 6-digit PIN code.',
+        country: (v) => v.length >= 2 ? '' : 'Please enter your country.'
       };
 
       function setError(key, message) {
@@ -4376,7 +4454,7 @@
       try {
         const stored = JSON.parse(sessionStorage.getItem(STORE_KEY));
         if (stored) {
-          Object.keys(fields).forEach((k) => { $(fields[k]).value = stored.data[k] || ''; });
+          Object.keys(fields).forEach((k) => { $(fields[k]).value = stored.data[k] || $(fields[k]).defaultValue || ''; });
           registrationId = stored.id || '';
           if (stored.step === 2 && registrationId) showStep(2);
         }
