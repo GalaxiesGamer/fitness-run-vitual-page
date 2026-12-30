@@ -2483,12 +2483,16 @@
     .guest-panel.featured { border: 2px solid var(--sunrise); box-shadow: var(--shadow-md); }
     .guest-panel.featured .portrait { width: 168px; height: 168px; }
     .guest-panel.featured .person-name { font-size: 2.6rem; }
-    .assoc-logo { width: 100%; max-width: 260px; height: 168px; border: 2px dashed var(--line); border-radius: 16px; display: grid; place-items: center; overflow: hidden; padding: 12px; color: var(--slate); font-weight: 700; font-size: .85rem; }
-    .assoc-logo img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+    .guest-panel.featured, .guest-panel.assoc { grid-column: 1 / -1; }
+    .guest-panel.assoc { display: grid; grid-template-columns: 1.35fr 1fr; align-items: stretch; gap: 0; padding: 0; overflow: hidden; }
+    .assoc-logo { position: relative; aspect-ratio: 3 / 2; align-self: center; width: 100%; display: grid; place-items: center; color: var(--slate); font-weight: 700; }
+    .assoc-logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
     .assoc-logo .fallback-art { display: none; }
     .assoc-logo.is-fallback img { display: none; }
     .assoc-logo.is-fallback .fallback-art { display: block; }
+    .partner-info { align-self: center; padding: 36px 32px; }
     .guest-panel.assoc .person-name { font-size: 2.6rem; }
+    @media (max-width: 960px) { .guest-panel.assoc { grid-template-columns: 1fr; width: 100%; max-width: 640px; justify-self: center; } .partner-info { padding: 28px 24px 32px; } }
     .partner-desc { max-width: 34ch; margin: 16px auto 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: .98rem; line-height: 1.65; color: var(--slate); text-wrap: balance; }
     @media (max-width: 780px) { .leadership-grid { grid-template-columns: 1fr; } }
 
@@ -3074,14 +3078,14 @@
             </div>
           </article>
 
-          <!-- Association Card: logo ko images/association-logo.png naam se daalein -->
+          <!-- Partner Card: photo images/association-logo.png se aati hai -->
           <article class="guest-panel assoc rv d2">
-            <div class="person-role">Partner</div>
             <div class="assoc-logo" data-fallback-slot>
-              <img src="images/association-logo.png" alt="Association partner logo" />
-              <span class="fallback-art">Partner logo</span>
+              <img src="images/association-logo.png" alt="Viren Sharma, Partner" loading="lazy" />
+              <span class="fallback-art">Partner photo</span>
             </div>
-            <div>
+            <div class="partner-info">
+              <div class="person-role">Partner</div>
               <h3 class="person-name">Viren Sharma</h3>
               <p class="person-sub">Sydney, Australia</p>
               <p class="partner-desc">Proud to have Viren Sharma as one of our valued partners supporting the Virtual Fitness Run.</p>
