@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>New Year Fitness Run 2027 — Virtual 10 KM Edition | RUN INTO 2027</title>
-  <meta name="description" content="Start 2027 with a 10 KM Virtual Fitness Challenge (1 Jan – 5 Jan 2027). Your Run. Your Route. Your Achievement." />
+  <meta name="description" content="Start 2027 with a 10 KM Virtual Fitness Challenge (1 Jan – 10 Jan 2027). Registrations open until 5 Jan 2027. Your Run. Your Route. Your Achievement." />
 
   <!-- Inline SVG Favicon matching index.html -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1320'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial Black, sans-serif' font-weight='900' font-size='32' fill='%23f97316'%3E27%3C/text%3E%3C/svg%3E" />
@@ -2599,6 +2599,474 @@
     nav.menu [hidden] { display: none; }
     @media (min-width: 1061px) { nav.menu { gap: 18px; } .logo-text { white-space: nowrap; } }
 
+    /* ==========================================================================
+       EXTENSION ANNOUNCEMENT BANNER
+       ========================================================================== */
+    .ext-banner {
+      margin-bottom: 28px;
+      padding: 16px 22px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.18) 0%, rgba(251, 191, 36, 0.12) 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .ext-banner-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      flex: 1 1 320px;
+      min-width: 0;
+    }
+    .ext-banner-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--sunrise), var(--gold));
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      flex: none;
+      margin-top: 2px;
+    }
+    .ext-banner-title {
+      font-family: var(--display);
+      font-size: clamp(1.2rem, 2.6vw, 1.45rem);
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      line-height: 1.15;
+      margin-bottom: 3px;
+    }
+    .ext-banner-text {
+      font-size: 0.94rem;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.48;
+      margin: 0;
+    }
+    .ext-banner-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .ext-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(11, 19, 32, 0.65);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .ext-pill strong { color: var(--gold-soft); }
+    .ext-pill-accent {
+      background: var(--sunrise);
+      border-color: var(--sunrise);
+      color: #fff;
+    }
+    .panel-deadline-strip {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.94);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .panel-deadline-strip strong { color: var(--gold-soft); }
+    .info-sub {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--sunrise);
+    }
+
+    /* ==========================================================================
+       RUNNING PROOF SUBMISSION (Matches .reg-card & Offline Drive Upload UX)
+       ========================================================================== */
+    #submit-proof .container { text-align: center; }
+    #submit-proof .container > .eyebrow,
+    #submit-proof .sec-title,
+    #submit-proof .sec-lead { text-align: center; }
+    #submit-proof .sec-lead { margin: 0 auto; }
+
+    .vp-apps-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 22px auto 0;
+    }
+    .vp-app-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+      box-shadow: var(--shadow-sm);
+    }
+    .vp-app-chip svg { width: 15px; height: 15px; color: var(--sunrise); flex: none; }
+
+    .vp-card {
+      max-width: 760px;
+      margin: 28px auto 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 5px solid var(--sunrise);
+      border-radius: 26px;
+      padding: clamp(22px, 4vw, 42px);
+      box-shadow: var(--shadow-md);
+      text-align: left;
+    }
+    .vp-card .btn { white-space: normal; text-align: center; }
+
+    .vp-upload-box {
+      position: relative;
+      overflow: hidden;
+      margin-top: 4px;
+      padding: 20px;
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      background: var(--snow);
+    }
+    .vp-upload-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .vp-upload-head strong {
+      font-family: var(--display);
+      font-size: 1.4rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+    .vp-upload-limit {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--slate);
+    }
+    .vp-upload-hint {
+      font-size: 0.86rem;
+      color: var(--slate);
+      margin: 0 0 14px;
+      line-height: 1.5;
+    }
+    .reg-field input.vp-file-input,
+    .vp-file-input {
+      position: absolute;
+      left: 0;
+      top: 0;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      min-height: 0;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      pointer-events: none;
+    }
+    .vp-drop {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      text-align: center;
+      padding: 26px 18px;
+      border: 2px dashed #cbd5e1;
+      border-radius: 14px;
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    }
+    .vp-drop:hover,
+    .vp-drop.over {
+      border-color: var(--sunrise);
+      background: #fff7ed;
+    }
+    .vp-drop.has-error {
+      border-color: var(--danger);
+      background: #fef2f2;
+    }
+    .vp-file-input:focus-visible + .vp-drop {
+      outline: 3px solid var(--sunrise);
+      outline-offset: 3px;
+    }
+    .vp-file-input:disabled + .vp-drop {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .vp-drop svg { width: 34px; height: 34px; color: var(--sunrise); margin-bottom: 2px; }
+    .vp-drop strong { font-size: 0.98rem; color: var(--navy); }
+    .vp-drop span { font-size: 0.84rem; font-weight: 500; color: var(--slate); }
+
+    .vp-preview-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .vp-preview-list[hidden] { display: none; }
+    .vp-preview-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+    .vp-preview-item img {
+      width: 64px;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex: none;
+      background: var(--mist);
+      border: 1px solid var(--line);
+    }
+    .vp-preview-meta {
+      flex: 1;
+      min-width: 0;
+    }
+    .vp-preview-meta strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+    .vp-preview-meta span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--slate);
+    }
+    .vp-preview-meta .vp-item-status {
+      margin-top: 3px;
+      font-weight: 700;
+      color: var(--sunrise);
+    }
+    .vp-preview-meta .vp-item-status.done { color: #16a34a; }
+    .vp-preview-meta .vp-item-status.fail { color: var(--danger); }
+    .vp-mini-btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: var(--snow);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex: none;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .vp-mini-btn:hover:not(:disabled) {
+      border-color: var(--danger);
+      background: #fef2f2;
+      color: var(--danger);
+    }
+    .vp-mini-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .vp-progress {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+    }
+    .vp-progress[hidden] { display: none; }
+    .vp-progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .vp-progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.18);
+      overflow: hidden;
+    }
+    .vp-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sunrise), var(--gold));
+      transition: width 0.3s ease;
+    }
+
+    .vp-submit-btn {
+      width: 100%;
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .vp-submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .vp-spinner {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      animation: vpSpin 0.75s linear infinite;
+      display: none;
+      flex: none;
+    }
+    .vp-submit-btn.is-loading .vp-spinner { display: inline-block; }
+    @keyframes vpSpin { to { transform: rotate(360deg); } }
+
+    .vp-note {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--snow);
+      border: 1px solid var(--line);
+      font-size: 0.86rem;
+      color: var(--slate);
+      line-height: 1.5;
+    }
+
+    /* Success confirmation matching offline .done design */
+    .vp-done {
+      text-align: center;
+      padding: 12px 4px;
+      animation: vpFadeUp 0.5s ease both;
+    }
+    .vp-done[hidden] { display: none; }
+    .vp-done:focus { outline: none; }
+    @keyframes vpFadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .vp-done-check {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 18px;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      animation: vpPop 0.5s 0.08s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+    }
+    .vp-done-check circle {
+      fill: #16a34a;
+      stroke: #bbf7d0;
+      stroke-width: 6;
+    }
+    .vp-done-check path {
+      stroke: #fff;
+      stroke-width: 7;
+      stroke-dasharray: 52;
+      animation: vpDraw 0.48s 0.35s ease both;
+    }
+    @keyframes vpPop { from { transform: scale(0.6); opacity: 0; } }
+    @keyframes vpDraw { from { stroke-dashoffset: 52; } to { stroke-dashoffset: 0; } }
+    .vp-done h3 {
+      font-family: var(--display);
+      font-size: clamp(2.3rem, 7vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin: 0 0 8px;
+    }
+    .vp-done-sub {
+      font-weight: 800;
+      font-size: 1.12rem;
+      color: var(--ink);
+      margin: 0 auto 12px;
+    }
+    .vp-done p {
+      max-width: 520px;
+      margin: 0 auto 14px;
+      color: var(--slate);
+      font-size: 0.96rem;
+    }
+    .vp-done-box {
+      max-width: 520px;
+      margin: 20px auto;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+    }
+    .vp-done-box strong {
+      display: block;
+      color: var(--navy);
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+    .vp-done-box p { margin: 0; color: #7c2d12; font-size: 0.9rem; }
+    .vp-done-meta {
+      max-width: 520px;
+      margin: 0 auto 18px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--snow);
+      border: 1px solid var(--line);
+      font-size: 0.88rem;
+      color: var(--ink);
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+    .vp-done-meta div + div { margin-top: 4px; }
+    .vp-done-status {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: var(--gold-soft);
+      font-weight: 700;
+      font-size: 0.86rem;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 600px) {
+      .ext-banner { padding: 14px 16px; gap: 12px; }
+      .ext-banner-pills { width: 100%; }
+      .ext-pill { font-size: 0.78rem; padding: 6px 12px; }
+      .vp-upload-box { padding: 14px; }
+      .vp-preview-item { gap: 10px; padding: 9px; }
+      .vp-preview-item img { width: 54px; height: 64px; }
+      .vp-mini-btn { padding: 7px 10px; font-size: 0.78rem; }
+    }
+
   </style>
 </head>
 <body>
@@ -2629,7 +3097,7 @@
         <a href="#prizes">Prizes</a>
         <a href="#rules">Rules</a>
         <a href="#leadership">Organizer</a>
-        <a href="#submit-proof" hidden>Submit Proof</a>
+        <a href="#submit-proof">Submit Proof</a>
         <a href="#register" class="btn btn-primary" data-register-cta>Register Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
       </nav>
     </div>
@@ -2657,12 +3125,37 @@
       </div>
 
       <div class="container">
+        <!-- Date Extension Announcement Banner -->
+        <div class="ext-banner" role="region" aria-label="Virtual Run Date Extension Announcement">
+          <div class="ext-banner-main">
+            <div class="ext-banner-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+                <polyline points="9 16 11 18 15 14"/>
+              </svg>
+            </div>
+            <div>
+              <div class="ext-banner-title">GOOD NEWS! VIRTUAL RUN EXTENDED</div>
+              <p class="ext-banner-text">
+                More time to run, more time to achieve your goals! The Virtual Fitness Run has now been extended until <strong>10 January 2027</strong>. Registrations are open until <strong>5 January 2027</strong>.
+              </p>
+            </div>
+          </div>
+          <div class="ext-banner-pills">
+            <span class="ext-pill">Run Dates: <strong>1–10 Jan 2027</strong></span>
+            <span class="ext-pill ext-pill-accent">Last Reg. Date: 5 Jan 2027</span>
+          </div>
+        </div>
+
         <div class="hero-grid">
           <!-- Left Column -->
           <div class="hero-content">
             <div class="hero-kicker rv">
               <span class="pulse-dot" aria-hidden="true"></span>
-              VIRTUAL EDITION · 1 JAN – 5 JAN 2027
+              VIRTUAL EDITION · 1 JAN – 10 JAN 2027
             </div>
 
             <h1 class="rv d1">
@@ -2683,8 +3176,8 @@
                   <path d="M5 12h14M13 5l7 7-7 7"/>
                 </svg>
               </a>
-              <a href="#how-it-works" class="btn btn-ghost">
-                How It Works
+              <a href="#submit-proof" class="btn btn-ghost">
+                Submit Run Proof
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14M13 5l7 7-7 7"/>
                 </svg>
@@ -2706,7 +3199,7 @@
               </div>
               <div class="fact-box">
                 <div class="fact-label">Dates</div>
-                <div class="fact-val accent">1 Jan – 5 Jan 2027</div>
+                <div class="fact-val accent">1 Jan – 10 Jan 2027</div>
               </div>
               <div class="fact-box">
                 <div class="fact-label">Distance</div>
@@ -2721,6 +3214,10 @@
             <div class="panel-fee-strip">
               <span>Registration Fee: <strong>₹699</strong></span>
               <span>T-Shirt, Medal &amp; E-Certificate Included</span>
+            </div>
+            <div class="panel-deadline-strip">
+              <span>Last Registration Date</span>
+              <strong>5 January 2027</strong>
             </div>
           </aside>
         </div>
@@ -2740,7 +3237,7 @@
       <div class="container cd-inner">
         <div>
           <div class="cd-meta-label" id="cd-status-label">Challenge Window Opens</div>
-          <div class="cd-meta-sub">1 January – 5 January 2027 · Run Anywhere</div>
+          <div class="cd-meta-sub">1 January – 10 January 2027 · Register by 5 Jan 2027 · Run Anywhere</div>
         </div>
         <div class="cd-grid" aria-live="polite">
           <div class="cd-box">
@@ -2773,7 +3270,7 @@
 
         <div class="overview-copy rv d2">
           <p>
-            Make your first five days of 2027 count! Take part in our Virtual New Year Fitness Run, a unique opportunity to challenge yourself, stay active and celebrate fitness.
+            Make your first ten days of 2027 count! Take part in our Virtual New Year Fitness Run, a unique opportunity to challenge yourself, stay active and celebrate fitness.
           </p>
           <p>
             Whether you are an experienced runner or someone taking their first steps towards a healthier lifestyle, this event is for everyone.
@@ -2802,7 +3299,8 @@
               </svg>
             </div>
             <div class="info-label">Event Duration</div>
-            <div class="info-value">1 Jan to 5 Jan 2027</div>
+            <div class="info-value">1 Jan to 10 Jan 2027</div>
+            <div class="info-sub">Last Reg. Date: 5 Jan 2027</div>
           </article>
 
           <article class="info-card rv d3">
@@ -2853,7 +3351,7 @@
               </span>
             </div>
             <h3 class="step-title">Register</h3>
-            <p class="step-desc">Register for the event by paying the registration fee of ₹699.</p>
+            <p class="step-desc">Register for the event by 5 January 2027 by paying the registration fee of ₹699.</p>
           </article>
 
           <article class="step-card rv d2">
@@ -2880,7 +3378,7 @@
               </span>
             </div>
             <h3 class="step-title">Run Your Way</h3>
-            <p class="step-desc">Run or walk 10 KM anywhere, on any route, between 1 January and 5 January 2027.</p>
+            <p class="step-desc">Run or walk 10 KM anywhere, on any route, between 1 January and 10 January 2027.</p>
           </article>
 
           <article class="step-card rv d4">
@@ -2895,7 +3393,7 @@
               </span>
             </div>
             <h3 class="step-title">Upload Your Activity</h3>
-            <p class="step-desc">Record and upload your activity using ONLY one of these supported apps: STRAVA or ADIDAS Running / adidas Running Fitness App.</p>
+            <p class="step-desc">Record your run using Strava, adidas Running, or another running-tracking app and upload screenshots showing your distance and activity details.</p>
           </article>
         </div>
 
@@ -2904,7 +3402,7 @@
           <div>
             <div class="notice-eyebrow">Activity Tracking &amp; Verification</div>
             <p class="notice-text">
-              <strong>Important:</strong> Participants must use either Strava or the adidas Running app to record their activity and submit their run proof according to the event's registration instructions.
+              <strong>Important:</strong> Upload clear screenshots from Strava, the adidas Running app, or other running-tracking applications showing your distance and activity details in the proof submission section below.
             </p>
           </div>
           <div class="app-badges">
@@ -3101,7 +3599,7 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
               </span>
             </div>
-            <p class="rule-text">The activity must be completed between 1 January and 5 January 2027.</p>
+            <p class="rule-text">The activity must be completed between 1 January and 10 January 2027. Last date for registration is 5 January 2027.</p>
           </article>
 
           <article class="rule-card rv d2">
@@ -3111,7 +3609,7 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
               </span>
             </div>
-            <p class="rule-text">Only Strava or adidas Running can be used to record the activity.</p>
+            <p class="rule-text">Record your activity using Strava, adidas Running, or another reliable running-tracking app.</p>
           </article>
 
           <article class="rule-card rv d3">
@@ -3204,7 +3702,7 @@
       <div class="container">
         <div class="eyebrow">10 KM Virtual Run</div>
         <h2 class="sec-title" id="register-heading">Register for the Run</h2>
-        <p class="sec-lead">Two easy steps: fill in your details, then pay the ₹699 registration fee by UPI.</p>
+        <p class="sec-lead">Two easy steps: fill in your details, then pay the ₹699 registration fee by UPI. Registrations open until <strong>5 January 2027</strong>.</p>
 
         <div class="reg-card">
           <ol class="reg-steps">
@@ -3368,377 +3866,117 @@
     </section>
 
     <!-- ======================================================================
-         SECTION 7: SUBMIT YOUR RUN PROOF  (1-5 Jan me chalu karne ke liye <section> se "hidden" hata dein)
+         SECTION 7: RUNNING PROOF SUBMISSION (Google Drive Upload)
          ====================================================================== -->
-    <section class="band snow proof-section" id="submit-proof" aria-labelledby="proof-heading" hidden>
+    <section class="band snow" id="submit-proof" aria-labelledby="proof-heading">
       <div class="container">
-        <!-- Top Banner & CTA -->
-        <div class="proof-banner rv">
-          <div class="proof-banner-copy">
-            <span class="eyebrow">Run Verification &amp; Rewards</span>
-            <h2 id="proof-heading">Completed Your Run?</h2>
-            <p class="lead">
-              Congratulations on completing your fitness challenge! Upload your activity screenshot and submit your details to get your finisher rewards delivered.
-            </p>
-          </div>
-          <div class="proof-banner-cta">
-            <button
-              type="button"
-              class="btn btn-primary"
-              id="openProofFormBtn"
-              aria-expanded="false"
-              aria-controls="proofFormShell"
-            >
-              <span>Submit Your Run Proof</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14M13 5l7 7-7 7"/>
-              </svg>
-            </button>
-            <small>Strava &amp; Adidas Running Accepted</small>
-          </div>
+        <div class="eyebrow">Run Verification</div>
+        <h2 class="sec-title" id="proof-heading">HAVE YOU COMPLETED YOUR RUN?</h2>
+        <p class="sec-lead">Already completed your 10 KM Virtual Run? Upload your running activity screenshots here for verification.</p>
+
+        <div class="vp-apps-row" aria-label="Accepted running-tracking applications">
+          <span class="vp-app-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 19 21 12 17 5 21 12 2"/></svg>
+            Strava
+          </span>
+          <span class="vp-app-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Adidas Running
+          </span>
+          <span class="vp-app-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Other Running Apps
+          </span>
         </div>
 
-        <div class="proof-layout">
-          <!-- Left Column: Rewards & Verification Info Block -->
-          <aside class="proof-rewards-card rv d1" aria-labelledby="rewards-heading">
-            <span class="eyebrow">Rewards &amp; Verification</span>
-            <h3 id="rewards-heading">Your Finisher Rewards Are Waiting!</h3>
-            <p class="proof-rewards-lead">Your achievement deserves to be celebrated!</p>
+        <div class="vp-card">
+          <div class="reg-alert" id="vp-alert" role="alert" hidden></div>
 
-            <ul class="proof-reward-list">
-              <li>
-                <span class="proof-reward-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="14" r="6"/><path d="M8.5 8.5 6 3h12l-2.5 5.5"/>
-                  </svg>
-                </span>
-                <div>
-                  <b>Finisher Medal</b>
-                  <span>Provided after successful run verification.</span>
-                </div>
-              </li>
-              <li>
-                <span class="proof-reward-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>
-                  </svg>
-                </span>
-                <div>
-                  <b>Event T-shirt</b>
-                  <span>Delivered after successful run verification.</span>
-                </div>
-              </li>
-              <li>
-                <span class="proof-reward-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 8h10M7 12h6M16 14l2 6-3-1.5L12 20l2-6"/>
-                  </svg>
-                </span>
-                <div>
-                  <b>Finisher Certificate</b>
-                  <span>Provided after successful run verification.</span>
-                </div>
-              </li>
-            </ul>
+          <form id="vp-form" novalidate>
+            <div class="reg-grid">
+              <div class="reg-field">
+                <label for="vp-name">Full Name *</label>
+                <input type="text" id="vp-name" name="fullName" autocomplete="name" maxlength="80" placeholder="Enter your full name" required />
+                <span class="reg-err" id="vp-name-err"></span>
+              </div>
 
-            <!-- 1-Working-Day Verification Badge -->
-            <div class="proof-sla-badge">
-              <div class="proof-sla-num" aria-hidden="true">1D</div>
-              <div>
-                <small>Fast-Track Verification</small>
-                <strong>Reviewed within 1 Working Day</strong>
+              <div class="reg-field">
+                <label for="vp-phone">Registered Mobile Number *</label>
+                <input type="tel" id="vp-phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" required />
+                <span class="reg-err" id="vp-phone-err"></span>
+              </div>
+
+              <div class="reg-field full">
+                <div class="vp-upload-box" role="group" aria-labelledby="vp-upload-title">
+                  <div class="vp-upload-head">
+                    <strong id="vp-upload-title">Upload Running Proof *</strong>
+                    <span class="vp-upload-limit">Up to 5 images · Max 5 MB each</span>
+                  </div>
+                  <p class="vp-upload-hint" id="vp-upload-hint">
+                    Upload clear screenshots from Strava, Adidas Running, or other running-tracking apps showing your running distance (10 KM) and activity details. Formats: JPG, JPEG, PNG, or WEBP.
+                  </p>
+
+                  <input
+                    class="vp-file-input"
+                    type="file"
+                    id="vp-files"
+                    accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+                    multiple
+                    aria-describedby="vp-upload-hint vp-files-err"
+                  />
+                  <label class="vp-drop" for="vp-files" id="vp-drop">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                    </svg>
+                    <strong id="vp-drop-title">Choose screenshot images</strong>
+                    <span id="vp-drop-sub">Tap to select from gallery or drag &amp; drop (multiple allowed)</span>
+                  </label>
+
+                  <div class="vp-preview-list" id="vp-preview-list" aria-live="polite" hidden></div>
+                  <span class="reg-err" id="vp-files-err" role="alert" style="display:block;margin-top:8px;"></span>
+                </div>
               </div>
             </div>
 
-            <p class="proof-verify-note">
-              Once you submit your running activity screenshot, our team will review and verify your submission within 1 working day. After successful verification, our team will contact you using your registered mobile number or email address and coordinate the delivery of your finisher rewards.
+            <div class="vp-progress" id="vp-progress" role="status" aria-live="polite" hidden>
+              <div class="vp-progress-head">
+                <span id="vp-progress-text">Uploading running proof...</span>
+                <span id="vp-progress-pct">0%</span>
+              </div>
+              <div class="vp-progress-track">
+                <div class="vp-progress-fill" id="vp-progress-fill"></div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary vp-submit-btn" id="vp-submit">
+              <span class="vp-spinner" aria-hidden="true"></span>
+              <span id="vp-submit-text">Upload Running Proof</span>
+            </button>
+
+            <p class="vp-note">
+              <strong>Verification Info:</strong> Your screenshots are saved securely to our event's Google Drive along with your name, registered mobile number, and submission time so our team can manually verify your 10 KM activity.
             </p>
-          </aside>
+          </form>
 
-          <!-- Right Column: Collapsible Multi-Step Submission Form -->
-          <div class="rv d2">
-            <!-- Initial Collapsed Prompt -->
-            <div class="proof-collapsed-card" id="proofCollapsedCard">
-              <div class="proof-collapsed-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                  <polyline points="17 8 12 3 7 8"/>
-                  <line x1="12" y1="3" x2="12" y2="15"/>
-                </svg>
-              </div>
-              <h3>Ready to Claim Your Finisher Kit?</h3>
-              <p>
-                Have your Strava or Adidas Running screenshot ready, along with your delivery address and T-shirt size. Submission takes under 2 minutes.
-              </p>
-              <button type="button" class="btn btn-dark" id="openProofFormCardBtn">
-                <span>Submit Your Run Proof</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14M13 5l7 7-7 7"/>
-                </svg>
-              </button>
+          <div class="vp-done" id="vp-done" tabindex="-1" aria-labelledby="vp-done-title" hidden>
+            <svg class="vp-done-check" viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="40" r="37"/>
+              <path d="M24 41.5 35 52.5 57 30"/>
+            </svg>
+            <h3 id="vp-done-title">THANK YOU!</h3>
+            <p class="vp-done-sub">Your running proof has been received successfully.</p>
+            <p>Our team will verify your submission and contact you if any further information is required. Don't worry, we have received your screenshots!</p>
+
+            <div class="vp-done-meta" id="vp-done-meta"></div>
+
+            <div class="vp-done-box">
+              <strong>Verification in Progress</strong>
+              <p>If you need any assistance, reach out to us on WhatsApp at <strong>9927576055</strong> or call <strong>8273287407</strong>.</p>
             </div>
 
-            <!-- Expandable Form Card -->
-            <div class="proof-card proof-form-shell" id="proofFormShell">
-              <div class="proof-form-head">
-                <div>
-                  <h3>Run Proof Submission Form</h3>
-                  <p>Complete all 3 steps so our team can verify your run and dispatch your rewards.</p>
-                </div>
-                <button type="button" class="proof-close-btn" id="closeProofFormBtn" aria-label="Collapse submission form">&times;</button>
-              </div>
-
-              <!-- 3-Step Interactive Progress Stepper -->
-              <div class="proof-stepper" role="tablist" aria-label="Submission steps">
-                <button type="button" class="proof-step-btn active" data-proof-step-tab="1" aria-current="step">
-                  <span class="proof-step-num">1</span>
-                  <span class="proof-step-lbl">
-                    <small>Step 01</small>
-                    <strong>Personal</strong>
-                  </span>
-                </button>
-                <button type="button" class="proof-step-btn" data-proof-step-tab="2" disabled>
-                  <span class="proof-step-num">2</span>
-                  <span class="proof-step-lbl">
-                    <small>Step 02</small>
-                    <strong>Delivery</strong>
-                  </span>
-                </button>
-                <button type="button" class="proof-step-btn" data-proof-step-tab="3" disabled>
-                  <span class="proof-step-num">3</span>
-                  <span class="proof-step-lbl">
-                    <small>Step 03</small>
-                    <strong>Verification</strong>
-                  </span>
-                </button>
-              </div>
-
-              <!-- Global Error Alert Banner -->
-              <div class="proof-alert error" id="proofFormError" role="alert" aria-live="assertive"></div>
-
-              <form id="runProofForm" novalidate enctype="multipart/form-data">
-                <!-- Hidden Anti-Spam Honeypot -->
-                <div class="proof-hp" aria-hidden="true">
-                  <label for="proof-website">Website</label>
-                  <input type="text" id="proof-website" name="website" tabindex="-1" autocomplete="off" />
-                </div>
-
-                <!-- STEP 1: Personal Details -->
-                <div class="proof-step-pane active" data-proof-pane="1">
-                  <h4 class="proof-pane-title">Personal Details</h4>
-                  <p class="proof-pane-sub">Enter the details used during your event registration.</p>
-
-                  <div class="fgrid">
-                    <div class="field full">
-                      <label for="proof-name">Full Name <span class="req">*</span></label>
-                      <input type="text" id="proof-name" name="fullName" placeholder="Enter your full name" autocomplete="name" required />
-                      <span class="err" id="err-proof-name"></span>
-                    </div>
-
-                    <div class="field">
-                      <label for="proof-mobile">Mobile Number <span class="req">*</span></label>
-                      <input type="tel" id="proof-mobile" name="mobile" placeholder="10-digit mobile number" inputmode="tel" autocomplete="tel" required />
-                      <span class="err" id="err-proof-mobile"></span>
-                    </div>
-
-                    <div class="field">
-                      <label for="proof-email">Email Address <span class="req">*</span></label>
-                      <input type="email" id="proof-email" name="email" placeholder="you@example.com" autocomplete="email" required />
-                      <span class="err" id="err-proof-email"></span>
-                    </div>
-
-                    <div class="field">
-                      <label for="proof-age">Age <span class="req">*</span></label>
-                      <input type="number" id="proof-age" name="age" min="5" max="100" placeholder="Years" inputmode="numeric" required />
-                      <span class="err" id="err-proof-age"></span>
-                    </div>
-
-                    <div class="field">
-                      <label for="proof-gender">Gender <span class="req">*</span></label>
-                      <select id="proof-gender" name="gender" required>
-                        <option value="">Select gender</option>
-                        <option value="Female">Female</option>
-                        <option value="Male">Male</option>
-                        <option value="Other">Other</option>
-                        <option value="Prefer not to say">Prefer not to say</option>
-                      </select>
-                      <span class="err" id="err-proof-gender"></span>
-                    </div>
-
-                    <input type="hidden" id="proof-category" name="runCategory" value="10 KM" />
-                  </div>
-
-                  <div class="proof-nav-row">
-                    <span class="hint">Step 1 of 3 &middot; All fields marked <strong style="color:var(--sunrise)">*</strong> are required</span>
-                    <button type="button" class="btn btn-primary" data-proof-next="2">
-                      <span>Continue to Delivery</span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M5 12h14M13 5l7 7-7 7"/>
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-
-                <!-- STEP 2: Delivery Details -->
-                <div class="proof-step-pane" data-proof-pane="2">
-                  <h4 class="proof-pane-title">Delivery Details</h4>
-                  <p class="proof-pane-sub">Where should we deliver your Event T-shirt, Finisher Medal, and Certificate?</p>
-
-                  <div class="fgrid">
-                    <div class="field full">
-                      <label for="proof-address">Complete Delivery Address <span class="req">*</span></label>
-                      <textarea id="proof-address" name="deliveryAddress" placeholder="House / Flat No., Street, Area, Locality" autocomplete="street-address" required></textarea>
-                      <span class="err" id="err-proof-address"></span>
-                    </div>
-
-                    <div class="field">
-                      <label for="proof-city">City <span class="req">*</span></label>
-                      <input type="text" id="proof-city" name="city" placeholder="City / Town" autocomplete="address-level2" required />
-                      <span class="err" id="err-proof-city"></span>
-                    </div>
-
-                    <div class="field">
-                      <label for="proof-state">State <span class="req">*</span></label>
-                      <input type="text" id="proof-state" name="state" placeholder="e.g., Uttarakhand" autocomplete="address-level1" required />
-                      <span class="err" id="err-proof-state"></span>
-                    </div>
-
-                    <div class="field">
-                      <label for="proof-pincode">PIN Code <span class="req">*</span></label>
-                      <input type="text" id="proof-pincode" name="pinCode" placeholder="6-digit PIN code" inputmode="numeric" maxlength="6" autocomplete="postal-code" required />
-                      <span class="err" id="err-proof-pincode"></span>
-                    </div>
-
-                    <div class="field">
-                      <label for="proof-tshirt">T-shirt Size <span class="req">*</span></label>
-                      <select id="proof-tshirt" name="tshirtSize" required>
-                        <option value="">Select T-shirt size</option>
-                        <option value="S">S</option>
-                        <option value="M">M</option>
-                        <option value="L">L</option>
-                        <option value="XL">XL</option>
-                      </select>
-                      <span class="err" id="err-proof-tshirt"></span>
-                    </div>
-
-                    <div class="field full">
-                      <label for="proof-landmark">Nearby Landmark <span class="hint">(Optional)</span></label>
-                      <input type="text" id="proof-landmark" name="landmark" placeholder="Near school, temple, main road, etc." />
-                      <span class="err" id="err-proof-landmark"></span>
-                    </div>
-                  </div>
-
-                  <div class="proof-nav-row">
-                    <button type="button" class="btn btn-outline-dark" data-proof-prev="1">Back</button>
-                    <button type="button" class="btn btn-primary" data-proof-next="3">
-                      <span>Continue to Verification</span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M5 12h14M13 5l7 7-7 7"/>
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-
-                <!-- STEP 3: Run Verification Details -->
-                <div class="proof-step-pane" data-proof-pane="3">
-                  <h4 class="proof-pane-title">Run Verification Details</h4>
-                  <p class="proof-pane-sub">Upload a clear screenshot showing distance, date, and duration from Strava or Adidas Running.</p>
-
-                  <div class="fgrid">
-                    <div class="field">
-                      <label for="proof-app">Running App Used <span class="req">*</span></label>
-                      <select id="proof-app" name="runningApp" required>
-                        <option value="">Select running app</option>
-                        <option value="Strava">Strava</option>
-                        <option value="Adidas Running">Adidas Running</option>
-                      </select>
-                      <span class="err" id="err-proof-app"></span>
-                    </div>
-
-                    <div class="field">
-                      <label for="proof-date">Run Completion Date <span class="req">*</span></label>
-                      <input type="date" id="proof-date" name="completionDate" required />
-                      <span class="err" id="err-proof-date"></span>
-                    </div>
-
-                    <div class="field full">
-                      <label for="proof-file">Upload Run Screenshot <span class="req">*</span></label>
-                      <div class="proof-dropzone" id="proofDropzone">
-                        <input
-                          type="file"
-                          id="proof-file"
-                          name="screenshot"
-                          accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf"
-                          required
-                        />
-                        <div class="proof-upload-icon" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                            <polyline points="17 8 12 3 7 8"/>
-                            <line x1="12" y1="3" x2="12" y2="15"/>
-                          </svg>
-                        </div>
-                        <strong>Drag &amp; drop your activity screenshot here</strong>
-                        <p>Accepted formats: JPG, JPEG, PNG, or PDF &middot; Max size 10 MB</p>
-                        <span class="proof-browse-tag">Choose File</span>
-                      </div>
-
-                      <!-- Live File Preview -->
-                      <div class="proof-preview" id="proofPreview" aria-live="polite">
-                        <div class="proof-preview-thumb" id="proofPreviewThumb"></div>
-                        <div class="proof-preview-meta">
-                          <strong id="proofFileName"></strong>
-                          <small id="proofFileSize"></small>
-                          <div class="proof-file-actions">
-                            <button type="button" class="proof-mini-btn" id="proofReplaceBtn">Replace File</button>
-                            <button type="button" class="proof-mini-btn danger" id="proofRemoveBtn">Remove</button>
-                          </div>
-                        </div>
-                      </div>
-                      <span class="err" id="err-proof-file"></span>
-                    </div>
-
-                    <div class="field full">
-                      <label class="check" for="proof-confirm">
-                        <input type="checkbox" id="proof-confirm" name="confirmation" value="confirmed" required />
-                        <span>I confirm that the uploaded activity screenshot is genuine and that the information provided above is correct.</span>
-                      </label>
-                      <span class="err" id="err-proof-confirm"></span>
-                    </div>
-                  </div>
-
-                  <div class="proof-nav-row">
-                    <button type="button" class="btn btn-outline-dark" data-proof-prev="2">Back</button>
-                    <button type="submit" class="btn btn-primary" id="proofSubmitBtn">
-                      <span class="proof-spinner" aria-hidden="true"></span>
-                      <span id="proofSubmitLabel">Submit Run Proof</span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M5 12h14M13 5l7 7-7 7"/>
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-              </form>
-
-              <!-- Confirmed Success State (Only shown after genuine backend 2xx { ok: true } response) -->
-              <div class="proof-success-panel" id="proofSuccessPanel" role="status" aria-live="polite">
-                <div class="proof-success-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="20 6 9 17 4 12"/>
-                  </svg>
-                </div>
-                <h3>Run Proof Submitted Successfully!</h3>
-                <p>
-                  Thank you, <strong id="proofSuccessName"></strong>. Your screenshot and delivery details have been sent to the organizing team. We will verify your run within <strong>1 working day</strong> and reach out via your mobile number or email.
-                </p>
-                <div class="proof-ref-box">
-                  <small>Submission Reference ID</small>
-                  <code id="proofSuccessRef">RUN27-PROOF</code>
-                </div>
-                <div>
-                  <button type="button" class="btn btn-dark" id="proofSubmitAnotherBtn">Submit Another Participant</button>
-                </div>
-              </div>
+            <div class="vp-done-status">Verification Status: Pending Verification</div>
+            <div>
+              <button type="button" class="btn btn-outline-dark" id="vp-another">Submit Another Proof</button>
             </div>
           </div>
         </div>
@@ -3774,7 +4012,7 @@
         <span class="logo-mark" aria-hidden="true">27</span>
         <span class="logo-text">RUN <span>INTO</span> 2027</span>
       </a>
-      <p class="footer-sub">10 KM Virtual Edition · 1 Jan – 5 Jan 2027</p>
+      <p class="footer-sub">10 KM Virtual Edition · 1 Jan – 10 Jan 2027 · Last Reg. Date: 5 Jan 2027</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="index.html">Home</a>
         <a href="#overview">About</a>
@@ -3784,6 +4022,7 @@
         <a href="#rules">Rules</a>
         <a href="#leadership">Organizer</a>
         <a href="#register" data-register-cta>Register</a>
+        <a href="#submit-proof">Submit Proof</a>
       </nav>
       <!-- Contact/social details yahan bharein -->
       <h2 class="footer-contact-title">Contact Us</h2>
@@ -3817,7 +4056,7 @@
          5. LIVE COUNTDOWN TIMER (Jan 1, 2027 00:00:00 IST)
          ====================================================================== */
       const targetStart = new Date('2027-01-01T00:00:00+05:30').getTime();
-      const targetEnd   = new Date('2027-01-05T23:59:59+05:30').getTime();
+      const targetEnd   = new Date('2027-01-10T23:59:59+05:30').getTime();
 
       const elDays  = document.getElementById('cd-days');
       const elHours = document.getElementById('cd-hours');
@@ -3976,437 +4215,432 @@
   </script>
 
   <!-- ========================================================================
-       JAVASCRIPT: RUN PROOF SUBMISSION MODULE
+       JAVASCRIPT: RUNNING PROOF SUBMISSION (Google Drive via Apps Script)
        ======================================================================== -->
   <script>
     (() => {
       'use strict';
 
-      // Secure backend endpoint (maps to /api/submit-run-proof.js)
-      const PROOF_API_ENDPOINT = '/api/submit-run-proof';
-      const MAX_FILE_BYTES = 10 * 1024 * 1024; // 10 MB
-      const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'application/pdf'];
-      const ALLOWED_EXTENSIONS = /\.(jpe?g|png|pdf)$/i;
+      // Same Google Apps Script Web App endpoint as registration (update deployment with google-sheet-script.gs)
+      const PROOF_UPLOAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxkjbNHVUTd2gCixYgWEIVvnpKeqTq3DIgvDN_smKgBZ4cuQyHCBeP4gry6Hz15nvVdMQ/exec';
+      const MAX_PROOF_FILES = 5;
+      const MAX_PROOF_BYTES = 5 * 1024 * 1024; // 5 MB per image (matches google-sheet-script.gs)
+      const ALLOWED_MIME = /^image\/(jpeg|png|webp)$/;
+      const ALLOWED_EXT = /\.(jpe?g|png|webp)$/i;
+      const WHATSAPP_HELP = '9927576055';
 
-      const section = document.getElementById('submit-proof');
-      if (!section) return;
+      const $ = (id) => document.getElementById(id);
+      const form = $('vp-form');
+      if (!form) return;
 
-      const openHeroBtn = document.getElementById('openProofFormBtn');
-      const openCardBtn = document.getElementById('openProofFormCardBtn');
-      const closeBtn = document.getElementById('closeProofFormBtn');
-      const collapsedCard = document.getElementById('proofCollapsedCard');
-      const formShell = document.getElementById('proofFormShell');
-      const form = document.getElementById('runProofForm');
-      const errorBanner = document.getElementById('proofFormError');
-      const successPanel = document.getElementById('proofSuccessPanel');
-      const successName = document.getElementById('proofSuccessName');
-      const successRef = document.getElementById('proofSuccessRef');
-      const submitAnotherBtn = document.getElementById('proofSubmitAnotherBtn');
+      const nameInput = $('vp-name');
+      const phoneInput = $('vp-phone');
+      const fileInput = $('vp-files');
+      const drop = $('vp-drop');
+      const dropTitle = $('vp-drop-title');
+      const previewList = $('vp-preview-list');
+      const alertBox = $('vp-alert');
+      const progressBox = $('vp-progress');
+      const progressText = $('vp-progress-text');
+      const progressPct = $('vp-progress-pct');
+      const progressFill = $('vp-progress-fill');
+      const submitBtn = $('vp-submit');
+      const submitText = $('vp-submit-text');
+      const donePanel = $('vp-done');
+      const doneMeta = $('vp-done-meta');
+      const anotherBtn = $('vp-another');
 
-      const submitBtn = document.getElementById('proofSubmitBtn');
-      const submitLabel = document.getElementById('proofSubmitLabel');
+      let items = []; // [{ id, file, url, uploaded, status, statusEl }]
+      let activeSubmissionId = '';
+      let isUploading = false;
 
-      const dropzone = document.getElementById('proofDropzone');
-      const fileInput = document.getElementById('proof-file');
-      const previewBox = document.getElementById('proofPreview');
-      const previewThumb = document.getElementById('proofPreviewThumb');
-      const fileNameEl = document.getElementById('proofFileName');
-      const fileSizeEl = document.getElementById('proofFileSize');
-      const replaceBtn = document.getElementById('proofReplaceBtn');
-      const removeBtn = document.getElementById('proofRemoveBtn');
+      const cleanPhone = (v) => String(v || '').replace(/[\s\-]/g, '').replace(/^(\+91|91(?=\d{10}$)|0(?=\d{10}$))/, '');
+      const formatSize = (bytes) => bytes < 1048576
+        ? Math.max(1, Math.ceil(bytes / 1024)) + ' KB'
+        : (bytes / 1048576).toFixed(1) + ' MB';
 
-      const stepTabs = Array.from(section.querySelectorAll('[data-proof-step-tab]'));
-      const stepPanes = Array.from(section.querySelectorAll('[data-proof-pane]'));
-
-      let currentStep = 1;
-      let maxUnlockedStep = 1;
-      let selectedFile = null;
-      let activePreviewUrl = null;
-      let isSubmitting = false;
-
-      // Open / close form interactions
-      function openProofForm() {
-        collapsedCard.classList.add('hidden');
-        formShell.classList.add('open');
-        openHeroBtn.setAttribute('aria-expanded', 'true');
-        formShell.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        setTimeout(() => {
-          const firstInput = form.querySelector('.proof-step-pane.active input, .proof-step-pane.active select');
-          if (firstInput) firstInput.focus({ preventScroll: true });
-        }, 350);
+      function makeSubmissionId() {
+        return 'VP27-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
       }
 
-      function closeProofForm() {
-        formShell.classList.remove('open');
-        collapsedCard.classList.remove('hidden');
-        openHeroBtn.setAttribute('aria-expanded', 'false');
-      }
-
-      openHeroBtn.addEventListener('click', openProofForm);
-      openCardBtn.addEventListener('click', openProofForm);
-      closeBtn.addEventListener('click', closeProofForm);
-
-      // Step switching
-      function goToStep(stepNum) {
-        currentStep = stepNum;
-        if (stepNum > maxUnlockedStep) maxUnlockedStep = stepNum;
-
-        stepPanes.forEach((pane) => {
-          pane.classList.toggle('active', Number(pane.dataset.proofPane) === stepNum);
-        });
-
-        stepTabs.forEach((tab) => {
-          const n = Number(tab.dataset.proofStepTab);
-          tab.classList.toggle('active', n === stepNum);
-          tab.classList.toggle('done', n < stepNum);
-          tab.disabled = n > maxUnlockedStep;
-          if (n === stepNum) tab.setAttribute('aria-current', 'step');
-          else tab.removeAttribute('aria-current');
-        });
-
-        hideGlobalError();
-      }
-
-      stepTabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          const target = Number(tab.dataset.proofStepTab);
-          if (target <= maxUnlockedStep && target !== currentStep) {
-            if (target < currentStep || validateStep(currentStep)) {
-              goToStep(target);
-            }
-          }
-        });
-      });
-
-      section.querySelectorAll('[data-proof-next]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const next = Number(btn.dataset.proofNext);
-          if (validateStep(currentStep)) {
-            goToStep(next);
-            formShell.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        });
-      });
-
-      section.querySelectorAll('[data-proof-prev]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          goToStep(Number(btn.dataset.proofPrev));
-          formShell.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-      });
-
-      // Error helpers
-      function setFieldError(id, message) {
-        const input = document.getElementById(id);
-        const errEl = document.getElementById('err-' + id);
-        if (errEl) errEl.textContent = message || '';
+      function setFieldErr(id, msg) {
+        const err = $(id + '-err');
+        const input = $(id);
+        if (err) err.textContent = msg || '';
         if (input) {
-          if (message) input.setAttribute('aria-invalid', 'true');
+          if (msg) input.setAttribute('aria-invalid', 'true');
           else input.removeAttribute('aria-invalid');
         }
-        if (id === 'proof-file') {
-          dropzone.classList.toggle('has-error', Boolean(message));
-        }
+        if (id === 'vp-files') drop.classList.toggle('has-error', Boolean(msg));
       }
 
-      function showGlobalError(msg) {
-        errorBanner.textContent = msg;
-        errorBanner.classList.add('show');
-        errorBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      function showAlert(msg) {
+        alertBox.textContent = msg;
+        alertBox.hidden = false;
+        alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
 
-      function hideGlobalError() {
-        errorBanner.textContent = '';
-        errorBanner.classList.remove('show');
+      function hideAlert() {
+        alertBox.textContent = '';
+        alertBox.hidden = true;
       }
 
-      // Clear field errors on user edit
-      form.querySelectorAll('input, select, textarea').forEach((el) => {
-        const evt = el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input';
-        el.addEventListener(evt, () => {
-          if (el.id) setFieldError(el.id, '');
-          hideGlobalError();
-        });
-      });
-
-      // Step-by-step validation
-      function validateStep(step) {
-        let valid = true;
-        let firstBadEl = null;
-
-        function fail(id, msg) {
-          setFieldError(id, msg);
-          valid = false;
-          if (!firstBadEl) firstBadEl = document.getElementById(id);
-        }
-
-        if (step === 1) {
-          const name = document.getElementById('proof-name').value.trim();
-          const mobileRaw = document.getElementById('proof-mobile').value.trim();
-          const mobileDigits = mobileRaw.replace(/[\s\-+]/g, '').replace(/^91(?=\d{10}$)/, '');
-          const email = document.getElementById('proof-email').value.trim();
-          const age = Number(document.getElementById('proof-age').value);
-          const gender = document.getElementById('proof-gender').value;
-          const category = document.getElementById('proof-category').value;
-
-          if (name.length < 2) fail('proof-name', 'Please enter your full name.');
-          else setFieldError('proof-name', '');
-
-          if (!/^[6-9]\d{9}$/.test(mobileDigits)) fail('proof-mobile', 'Enter a valid 10-digit Indian mobile number.');
-          else setFieldError('proof-mobile', '');
-
-          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail('proof-email', 'Enter a valid email address.');
-          else setFieldError('proof-email', '');
-
-          if (!Number.isInteger(age) || age < 5 || age > 100) fail('proof-age', 'Enter a valid age between 5 and 100.');
-          else setFieldError('proof-age', '');
-
-          if (!gender) fail('proof-gender', 'Please select your gender.');
-          else setFieldError('proof-gender', '');
-
-          if (!category) fail('proof-category', 'Please select your run category.');
-          else setFieldError('proof-category', '');
-        }
-
-        if (step === 2) {
-          const address = document.getElementById('proof-address').value.trim();
-          const city = document.getElementById('proof-city').value.trim();
-          const state = document.getElementById('proof-state').value.trim();
-          const pincode = document.getElementById('proof-pincode').value.trim();
-          const tshirt = document.getElementById('proof-tshirt').value;
-
-          if (address.length < 8) fail('proof-address', 'Please enter your complete delivery address.');
-          else setFieldError('proof-address', '');
-
-          if (city.length < 2) fail('proof-city', 'Please enter your city.');
-          else setFieldError('proof-city', '');
-
-          if (state.length < 2) fail('proof-state', 'Please enter your state.');
-          else setFieldError('proof-state', '');
-
-          if (!/^\d{6}$/.test(pincode)) fail('proof-pincode', 'Enter a valid 6-digit PIN code.');
-          else setFieldError('proof-pincode', '');
-
-          if (!tshirt) fail('proof-tshirt', 'Please select your T-shirt size.');
-          else setFieldError('proof-tshirt', '');
-        }
-
-        if (step === 3) {
-          const app = document.getElementById('proof-app').value;
-          const dateVal = document.getElementById('proof-date').value;
-          const confirmBox = document.getElementById('proof-confirm').checked;
-
-          if (!app) fail('proof-app', 'Select Strava or Adidas Running.');
-          else setFieldError('proof-app', '');
-
-          if (!dateVal) fail('proof-date', 'Select your run completion date.');
-          else setFieldError('proof-date', '');
-
-          if (!selectedFile) fail('proof-file', 'Uploading your run screenshot (JPG, PNG, or PDF) is mandatory.');
-          else setFieldError('proof-file', '');
-
-          if (!confirmBox) fail('proof-confirm', 'Please confirm that your screenshot and details are genuine.');
-          else setFieldError('proof-confirm', '');
-        }
-
-        if (firstBadEl) firstBadEl.focus();
-        return valid;
-      }
-
-      // File validation, preview, replace & remove
-      function formatBytes(bytes) {
-        if (bytes < 1024) return bytes + ' B';
-        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
-      }
-
-      function clearFileSelection() {
-        selectedFile = null;
-        fileInput.value = '';
-        if (activePreviewUrl) {
-          URL.revokeObjectURL(activePreviewUrl);
-          activePreviewUrl = null;
-        }
-        previewThumb.innerHTML = '';
-        fileNameEl.textContent = '';
-        fileSizeEl.textContent = '';
-        previewBox.classList.remove('show');
-        dropzone.style.display = '';
-      }
-
-      function handleFile(file) {
-        if (!file) return;
-
-        const mimeOk = ALLOWED_MIME_TYPES.includes(file.type);
-        const extOk = ALLOWED_EXTENSIONS.test(file.name);
-        if (!mimeOk && !extOk) {
-          clearFileSelection();
-          setFieldError('proof-file', 'Unsupported file format. Please upload a JPG, JPEG, PNG, or PDF file.');
-          return;
-        }
-
-        if (file.size > MAX_FILE_BYTES) {
-          clearFileSelection();
-          setFieldError('proof-file', 'File exceeds the 10 MB limit. Please upload a smaller screenshot or PDF.');
-          return;
-        }
-
-        setFieldError('proof-file', '');
-        if (activePreviewUrl) {
-          URL.revokeObjectURL(activePreviewUrl);
-          activePreviewUrl = null;
-        }
-
-        selectedFile = file;
-        fileNameEl.textContent = file.name;
-        fileSizeEl.textContent = formatBytes(file.size) + ' \u00B7 Ready to upload';
-        previewThumb.innerHTML = '';
-
-        const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
-        if (isPdf) {
-          previewThumb.innerHTML = '<div class="proof-pdf-badge"><b>PDF</b><span>Activity Proof</span></div>';
+      function updateDropLabel() {
+        if (items.length === 0) {
+          dropTitle.textContent = 'Choose screenshot images';
+        } else if (items.length >= MAX_PROOF_FILES) {
+          dropTitle.textContent = 'Maximum ' + MAX_PROOF_FILES + ' images selected';
         } else {
-          activePreviewUrl = URL.createObjectURL(file);
-          const img = document.createElement('img');
-          img.src = activePreviewUrl;
-          img.alt = 'Preview of uploaded run screenshot';
-          previewThumb.appendChild(img);
+          dropTitle.textContent = 'Add more screenshots (' + items.length + '/' + MAX_PROOF_FILES + ' selected)';
         }
-
-        dropzone.style.display = 'none';
-        previewBox.classList.add('show');
       }
 
-      fileInput.addEventListener('change', (e) => {
-        if (e.target.files && e.target.files[0]) {
-          handleFile(e.target.files[0]);
+      function renderPreviews() {
+        previewList.textContent = '';
+        previewList.hidden = items.length === 0;
+        items.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'vp-preview-item';
+
+          const img = document.createElement('img');
+          img.src = item.url;
+          img.alt = 'Preview of ' + item.file.name;
+          img.addEventListener('error', () => {
+            if (isUploading) return;
+            removeItem(item.id);
+            setFieldErr('vp-files', 'One of the selected images could not be opened. Please choose another screenshot.');
+          });
+
+          const meta = document.createElement('div');
+          meta.className = 'vp-preview-meta';
+          const title = document.createElement('strong');
+          title.textContent = item.file.name;
+          const size = document.createElement('span');
+          size.textContent = formatSize(item.file.size);
+          const status = document.createElement('span');
+          status.className = 'vp-item-status' + (item.uploaded ? ' done' : item.failed ? ' fail' : '');
+          status.textContent = item.status;
+          item.statusEl = status;
+          meta.append(title, size, status);
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.className = 'vp-mini-btn';
+          removeBtn.textContent = 'Remove';
+          removeBtn.disabled = isUploading || item.uploaded;
+          removeBtn.addEventListener('click', () => {
+            if (!isUploading) removeItem(item.id);
+          });
+
+          row.append(img, meta, removeBtn);
+          previewList.appendChild(row);
+        });
+        updateDropLabel();
+      }
+
+      function removeItem(itemId) {
+        const idx = items.findIndex((x) => x.id === itemId);
+        if (idx === -1) return;
+        URL.revokeObjectURL(items[idx].url);
+        items.splice(idx, 1);
+        renderPreviews();
+      }
+
+      function clearAllItems() {
+        items.forEach((item) => URL.revokeObjectURL(item.url));
+        items = [];
+        fileInput.value = '';
+        renderPreviews();
+      }
+
+      function addFiles(fileList) {
+        if (!fileList || !fileList.length) return;
+        hideAlert();
+        setFieldErr('vp-files', '');
+        const errors = [];
+
+        Array.from(fileList).forEach((file) => {
+          if (items.length >= MAX_PROOF_FILES) {
+            errors.push('Maximum ' + MAX_PROOF_FILES + ' images allowed per submission.');
+            return;
+          }
+          const dup = items.some((x) =>
+            x.file.name === file.name && x.file.size === file.size && x.file.lastModified === file.lastModified
+          );
+          if (dup) return;
+
+          const typeOk = ALLOWED_MIME.test(file.type) || (!file.type && ALLOWED_EXT.test(file.name));
+          if (!typeOk) {
+            errors.push(file.name + ': Only JPG, JPEG, PNG, or WEBP images are allowed.');
+            return;
+          }
+          if (!file.size) {
+            errors.push(file.name + ': This file is empty.');
+            return;
+          }
+          if (file.size > MAX_PROOF_BYTES) {
+            errors.push(file.name + ': Larger than 5 MB. Please upload a smaller image.');
+            return;
+          }
+
+          items.push({
+            id: Math.random().toString(36).slice(2, 10),
+            file,
+            url: URL.createObjectURL(file),
+            uploaded: false,
+            failed: false,
+            status: 'Ready to upload',
+            statusEl: null
+          });
+        });
+
+        fileInput.value = '';
+        activeSubmissionId = '';
+        renderPreviews();
+        if (errors.length) {
+          setFieldErr('vp-files', errors[0]);
+        }
+      }
+
+      fileInput.addEventListener('change', () => addFiles(fileInput.files));
+      ['dragenter', 'dragover'].forEach((evt) => {
+        drop.addEventListener(evt, (e) => {
+          e.preventDefault();
+          if (!isUploading) drop.classList.add('over');
+        });
+      });
+      ['dragleave', 'drop'].forEach((evt) => {
+        drop.addEventListener(evt, (e) => {
+          e.preventDefault();
+          drop.classList.remove('over');
+        });
+      });
+      drop.addEventListener('drop', (e) => {
+        if (!isUploading && e.dataTransfer && e.dataTransfer.files) {
+          addFiles(e.dataTransfer.files);
         }
       });
 
-      ['dragenter', 'dragover'].forEach((evtName) => {
-        dropzone.addEventListener(evtName, (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          dropzone.classList.add('dragover');
+      nameInput.addEventListener('input', () => { setFieldErr('vp-name', ''); hideAlert(); });
+      phoneInput.addEventListener('input', () => { setFieldErr('vp-phone', ''); hideAlert(); });
+
+      const readBase64 = (file) => new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || '');
+          const comma = result.indexOf(',');
+          resolve(comma >= 0 ? result.slice(comma + 1) : result);
+        };
+        reader.onerror = () => reject(reader.error || new Error('Could not read file'));
+        reader.readAsDataURL(file);
+      });
+
+      function setProgress(pct, text) {
+        const safePct = Math.max(0, Math.min(100, Math.round(pct)));
+        progressBox.hidden = false;
+        progressFill.style.width = safePct + '%';
+        progressPct.textContent = safePct + '%';
+        progressText.textContent = text;
+      }
+
+      function setUploadingState(on) {
+        isUploading = on;
+        nameInput.disabled = on;
+        phoneInput.disabled = on;
+        fileInput.disabled = on;
+        submitBtn.disabled = on;
+        submitBtn.classList.toggle('is-loading', on);
+        submitBtn.setAttribute('aria-busy', String(on));
+        previewList.querySelectorAll('.vp-mini-btn').forEach((btn, idx) => {
+          btn.disabled = on || Boolean(items[idx] && items[idx].uploaded);
         });
-      });
+      }
 
-      ['dragleave', 'drop'].forEach((evtName) => {
-        dropzone.addEventListener(evtName, (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          dropzone.classList.remove('dragover');
-        });
-      });
+      function validateForm() {
+        let firstBad = null;
+        const name = nameInput.value.trim();
+        const phone = cleanPhone(phoneInput.value);
 
-      dropzone.addEventListener('drop', (e) => {
-        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-        if (file) handleFile(file);
-      });
+        if (name.length < 2) {
+          setFieldErr('vp-name', 'Please enter your full name.');
+          firstBad = firstBad || nameInput;
+        } else {
+          setFieldErr('vp-name', '');
+        }
 
-      replaceBtn.addEventListener('click', () => {
-        fileInput.value = '';
-        fileInput.click();
-      });
+        if (!/^[6-9]\d{9}$/.test(phone)) {
+          setFieldErr('vp-phone', 'Enter a valid 10-digit registered mobile number.');
+          firstBad = firstBad || phoneInput;
+        } else {
+          setFieldErr('vp-phone', '');
+        }
 
-      removeBtn.addEventListener('click', () => {
-        clearFileSelection();
-        setFieldError('proof-file', 'Uploading your run screenshot is mandatory.');
-      });
+        if (items.length === 0) {
+          setFieldErr('vp-files', 'Please select at least one running proof screenshot.');
+          firstBad = firstBad || drop;
+        } else {
+          setFieldErr('vp-files', '');
+        }
 
-      // Form Submission to Backend Email API
-      function setLoadingState(loading) {
-        isSubmitting = loading;
-        submitBtn.disabled = loading;
-        submitBtn.classList.toggle('is-loading', loading);
-        submitLabel.textContent = loading ? 'Submitting Proof...' : 'Submit Run Proof';
+        if (firstBad && typeof firstBad.focus === 'function') firstBad.focus();
+        return !firstBad;
+      }
+
+      async function uploadSingleFile(item, index, total, submissionId, fullName, phone) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 90000);
+        try {
+          const base64 = await readBase64(item.file);
+          const body = new URLSearchParams({
+            action: 'uploadRunningProof',
+            submissionId,
+            fullName,
+            phone,
+            fileIndex: String(index + 1),
+            totalFiles: String(total),
+            fileName: item.file.name,
+            fileData: base64
+          });
+          const res = await fetch(PROOF_UPLOAD_ENDPOINT, {
+            method: 'POST',
+            body,
+            signal: ctrl.signal
+          });
+          let out = {};
+          try {
+            out = await res.json();
+          } catch (_) {
+            const parseErr = new Error('Unexpected server response. Please try again.');
+            parseErr.userMessage = 'Upload server response could not be verified. Please make sure the updated Google Apps Script (google-sheet-script.gs) is deployed, or contact us on WhatsApp (' + WHATSAPP_HELP + ').';
+            throw parseErr;
+          }
+
+          /* Strict confirmation check (replicated from Offline Fitness Run script.js):
+             prevents an older un-updated Apps Script deployment from falsely reporting success. */
+          if (out.ok !== true || out.event !== 'virtual-fitness-run' || out.action !== 'uploadRunningProof' || out.submissionId !== submissionId) {
+            const err = new Error(out.error || 'Upload rejected');
+            err.userMessage = out.error || 'Running proof upload is not active on the backend yet. Please update and redeploy google-sheet-script.gs as a new Web App version, or contact us on WhatsApp (' + WHATSAPP_HELP + ').';
+            throw err;
+          }
+          return out;
+        } finally {
+          clearTimeout(timer);
+        }
       }
 
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        if (isSubmitting) return;
+        if (isUploading) return;
+        hideAlert();
+        if (!validateForm()) return;
 
-        hideGlobalError();
+        const fullName = nameInput.value.trim();
+        const phone = cleanPhone(phoneInput.value);
+        if (!activeSubmissionId) activeSubmissionId = makeSubmissionId();
 
-        // Validate all 3 steps before sending
-        for (let s = 1; s <= 3; s++) {
-          if (!validateStep(s)) {
-            goToStep(s);
-            return;
-          }
-        }
+        setUploadingState(true);
+        submitText.textContent = 'Uploading... please wait';
 
-        setLoadingState(true);
-
+        const total = items.length;
         try {
-          const fd = new FormData();
-          fd.append('fullName', document.getElementById('proof-name').value.trim());
-          fd.append('mobile', document.getElementById('proof-mobile').value.trim());
-          fd.append('email', document.getElementById('proof-email').value.trim());
-          fd.append('age', document.getElementById('proof-age').value.trim());
-          fd.append('gender', document.getElementById('proof-gender').value);
-          fd.append('runCategory', document.getElementById('proof-category').value);
-          fd.append('deliveryAddress', document.getElementById('proof-address').value.trim());
-          fd.append('city', document.getElementById('proof-city').value.trim());
-          fd.append('state', document.getElementById('proof-state').value.trim());
-          fd.append('pinCode', document.getElementById('proof-pincode').value.trim());
-          fd.append('landmark', document.getElementById('proof-landmark').value.trim());
-          fd.append('tshirtSize', document.getElementById('proof-tshirt').value);
-          fd.append('runningApp', document.getElementById('proof-app').value);
-          fd.append('completionDate', document.getElementById('proof-date').value);
-          fd.append('confirmation', 'true');
-          fd.append('website', document.getElementById('proof-website').value);
-          fd.append('screenshot', selectedFile, selectedFile.name);
+          for (let i = 0; i < total; i++) {
+            const item = items[i];
+            if (item.uploaded) continue;
 
-          const response = await fetch(PROOF_API_ENDPOINT, {
-            method: 'POST',
-            body: fd,
-            headers: { 'Accept': 'application/json' }
+            item.failed = false;
+            item.status = 'Uploading to Google Drive...';
+            if (item.statusEl) {
+              item.statusEl.className = 'vp-item-status';
+              item.statusEl.textContent = item.status;
+            }
+            setProgress(((i) / total) * 100 + 8, 'Uploading image ' + (i + 1) + ' of ' + total + '...');
+
+            await uploadSingleFile(item, i, total, activeSubmissionId, fullName, phone);
+
+            item.uploaded = true;
+            item.failed = false;
+            item.status = 'Uploaded ✓';
+            if (item.statusEl) {
+              item.statusEl.className = 'vp-item-status done';
+              item.statusEl.textContent = item.status;
+            }
+            setProgress(((i + 1) / total) * 100, 'Uploaded image ' + (i + 1) + ' of ' + total);
+          }
+
+          const submittedAt = new Date().toLocaleString('en-IN', {
+            dateStyle: 'medium',
+            timeStyle: 'short'
           });
 
-          let data = {};
-          try {
-            data = await response.json();
-          } catch (_) {
-            data = {};
-          }
+          doneMeta.textContent = '';
+          [
+            ['Participant', fullName],
+            ['Registered Mobile', phone],
+            ['Screenshots Uploaded', total + (total === 1 ? ' image' : ' images')],
+            ['Submission ID', activeSubmissionId],
+            ['Submitted On', submittedAt]
+          ].forEach(([label, val]) => {
+            const row = document.createElement('div');
+            const strong = document.createElement('strong');
+            strong.textContent = label + ': ';
+            row.append(strong, val);
+            doneMeta.appendChild(row);
+          });
 
-          if (!response.ok || data.ok !== true) {
-            throw new Error(
-              data.error ||
-              'We could not send your submission right now (server error ' + response.status + '). Please try again in a moment.'
-            );
-          }
-
-          // Genuine backend confirmation received
-          successName.textContent = document.getElementById('proof-name').value.trim();
-          successRef.textContent = data.submissionId || 'RUN27-VERIFIED';
-          form.style.display = 'none';
-          section.querySelector('.proof-stepper').style.display = 'none';
-          successPanel.classList.add('show');
-          formShell.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          form.hidden = true;
+          donePanel.hidden = false;
+          donePanel.focus({ preventScroll: true });
+          $('submit-proof').scrollIntoView({ behavior: 'smooth', block: 'start' });
         } catch (err) {
-          showGlobalError(
-            err && err.message
-              ? err.message
-              : 'Network error while submitting your proof. Please check your connection and try again.'
-          );
+          const failedItem = items.find((x) => !x.uploaded);
+          if (failedItem) {
+            failedItem.failed = true;
+            failedItem.status = 'Upload failed — tap Retry';
+            if (failedItem.statusEl) {
+              failedItem.statusEl.className = 'vp-item-status fail';
+              failedItem.statusEl.textContent = failedItem.status;
+            }
+          }
+          const msg = err && err.name === 'AbortError'
+            ? 'Upload timed out. Please check your internet connection and tap Retry Upload.'
+            : (err && err.userMessage) || 'Upload failed. Please check your internet connection and try again.';
+          showAlert(msg);
+          progressBox.hidden = true;
+          submitText.textContent = 'Retry Upload';
         } finally {
-          setLoadingState(false);
+          setUploadingState(false);
+          if (donePanel.hidden && !alertBox.hidden) {
+            submitText.textContent = 'Retry Upload';
+          } else if (donePanel.hidden) {
+            submitText.textContent = 'Upload Running Proof';
+          }
         }
       });
 
-      submitAnotherBtn.addEventListener('click', () => {
+      anotherBtn.addEventListener('click', () => {
+        clearAllItems();
         form.reset();
-        clearFileSelection();
-        hideGlobalError();
-        maxUnlockedStep = 1;
-        goToStep(1);
-        successPanel.classList.remove('show');
-        form.style.display = '';
-        section.querySelector('.proof-stepper').style.display = '';
-        document.getElementById('proof-name').focus();
+        activeSubmissionId = '';
+        hideAlert();
+        progressBox.hidden = true;
+        progressFill.style.width = '0%';
+        submitText.textContent = 'Upload Running Proof';
+        setFieldErr('vp-name', '');
+        setFieldErr('vp-phone', '');
+        setFieldErr('vp-files', '');
+        donePanel.hidden = true;
+        form.hidden = false;
+        nameInput.focus();
       });
+
+      // Gently prefill name & mobile if the participant just filled the registration form in this session
+      try {
+        const stored = JSON.parse(sessionStorage.getItem('nyfr-registration'));
+        if (stored && stored.data) {
+          if (!nameInput.value && stored.data.fullName) nameInput.value = stored.data.fullName;
+          if (!phoneInput.value && stored.data.phone) phoneInput.value = cleanPhone(stored.data.phone);
+        }
+      } catch (_) {}
     })();
   </script>
   <script>
